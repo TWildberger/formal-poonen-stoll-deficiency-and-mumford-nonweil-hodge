@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Poonen-Stoll Canonical Wu-Deficiency Dichotomy and Mumford-Moonen-Zarhin Non-Weil Exceptional (2,2)-Hodge Classes on X^2"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+date-released: 2026-12-28
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/formal-poonen-stoll-deficiency-and-mumford-nonweil-hodge"

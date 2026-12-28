@@ -1,0 +1,164 @@
+version: v0.4
+project:
+  name: "Poonen-Stoll Canonical Wu-Deficiency Dichotomy and Mumford-Moonen-Zarhin Non-Weil Exceptional (2,2)-Hodge Classes on X^2"
+  description: >-
+    Stock-Mathlib Lean 4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842) formalization proving
+    twelve theorems in namespace W25B.PoonenStollMumford with 0 sorrys (outside Challenge.lean
+    stubs), 0 native_decide, and standard Lean axioms ([propext, Classical.choice, Quot.sound]):
+    (Part I, T01-T06) Poonen and Stoll's (1999) canonical Wu-deficiency #A = k^2 vs #A = 2*k^2
+    dichotomy for finite abelian groups equipped with non-degenerate antisymmetric pairings
+    A ->+ A ->+ AddCircle (1 : Q), proved via Pontryagin dual cardinality equality, canonical Wu
+    element uniqueness, maximal-isotropic induction, explicit (Z/2Z)^2 non-alternating square-order
+    and (Z/2Z)^3 odd-deficiency witnesses, and Cassels-Tate isogeny quotient invariance; and
+    (Part II, T07-T12) Mumford and Moonen-Zarhin's (1999) sl_2^3 spin representation model of a
+    simple abelian fourfold X (70D Wedge^4 V_8) versus its square X^2 (1,820D Wedge^4(V_8 + V_8)),
+    certifying End_{sl_2^3}(V_8) = Q (no CM, no QM), 1-dimensionality of invariants on X (spanned
+    by omega ^ omega), rank-6 divisor-cup subspace Sym^2 NS(X^2) (Gram det 573,308,928 > 0), and
+    two explicit orthogonal integer Casimir exceptional (2,2)-Hodge 4-forms eExc1 = C_2 - C_1 and
+    eExc2 = C_2 + C_1 - 2 C_0 (Gram diag(288, 864)) disjoint from Sym^2 NS(X^2).
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  - cs.LO
+  msc2020:
+  - '11G10'
+  - '14C30'
+  - '14K05'
+  - '68V20'
+sources:
+- title: "The Cassels-Tate pairing on polarized abelian varieties"
+  authors:
+  - Bjorn Poonen
+  - Michael Stoll
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.2307/121064
+  location: "Annals of Mathematics 150(3) (1999), 1109-1149, Theorem 5 and Corollary 6"
+  note: >-
+    Establishes the canonical Wu element c of a non-degenerate antisymmetric pairing on a finite
+    abelian group A and the dichotomy #A = k^2 iff e(c, c) = 0 versus #A = 2*k^2 iff e(c, c) = 1/2.
+- title: "Hodge classes on abelian varieties of low dimension"
+  authors:
+  - Ben Moonen
+  - Yuri G. Zarhin
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1007/s002080050351
+  location: "Mathematische Annalen 315(4) (1999), 711-733"
+  note: >-
+    Proves that Mumford's sl_2^3 simple abelian fourfold X carries no exceptional Hodge classes on
+    X itself while X^2 carries exceptional non-Weil (2,2)-Hodge classes outside Sym^2 NS(X^2).
+- title: "A note of Shimura's paper 'Discontinuous groups and abelian varieties'"
+  authors:
+  - David Mumford
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1007/BF01362327
+  location: "Mathematische Annalen 181 (1969), 345-351"
+  note: >-
+    Constructs 4-dimensional simple abelian varieties with End^0(X) = Q whose Mumford-Tate Lie
+    algebra has semisimple part sl_2^3 acting via the 8-dimensional tensor-cube spin representation.
+status:
+  scope: >-
+    Complete stock-Mathlib Lean 4.36.0 proofs of all twelve theorems declared in comparator.json
+    (0 sorrys outside Challenge.lean stubs, 0 native_decide, standard axioms only).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, clean-room stock-Mathlib Lean 4.36.0 proofs were
+      developed and verified via Audit.lean, leanchecker --fresh, lake comparator, and negative
+      mutation rejection checks.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Poonen-Stoll (1999), Moonen-Zarhin (1999), and Mumford
+    (1969) with exact Challenge/Solution kernel Expr parity and fresh kernel replay.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: W25B.PoonenStollMumford
+  statements:
+  - source: "Additivity and 2-torsion property of x |-> e(x, x) for antisymmetric pairings"
+    lean: W25B.PoonenStollMumford.diagonal_addMonoidHom_and_two_torsion
+    module: Solution
+    status: proved
+    note: "Proves e(x+y, x+y) = e(x,x) + e(y,y) and 2 * e(x,x) = 0 in AddCircle (1 : Q)."
+  - source: "Poonen-Stoll (1999) canonical Wu element existence and uniqueness"
+    lean: W25B.PoonenStollMumford.wu_element_exists_unique
+    module: Solution
+    status: proved
+    note: "Proves |Hom(A, AddCircle 1)| = |A| and unique c in A[2] representing x |-> e(x,x)."
+  - source: "Poonen-Stoll (1999) Theorem 5 / Corollary 6 Wu-deficiency #A = k^2 vs 2*k^2 dichotomy"
+    lean: W25B.PoonenStollMumford.poonen_stoll_wu_deficiency_dichotomy
+    module: Solution
+    status: proved
+    note: "Proves (#A = k^2 <-> e(c,c) = 0) and (#A = 2*k^2 <-> e(c,c) = [1/2])."
+  - source: "Non-alternating square-order witness on (Z/2Z)^2"
+    lean: W25B.PoonenStollMumford.witness_nonalternating_yet_square_order_zmod2_sq
+    module: Solution
+    status: proved
+    note: "Exhibits non-alternating diagPairing2 on (Z/2Z)^2 with c = (1,1) != 0, e(c,c) = 0, #A = 4."
+  - source: "Odd Wu-deficiency order-8 witness on (Z/2Z)^3"
+    lean: W25B.PoonenStollMumford.witness_deficiency_nonsquare_zmod2_cubed_order_eight
+    module: Solution
+    status: proved
+    note: "Exhibits diagPairing3 on (Z/2Z)^3 with c = (1,1,1), e(c,c) = [1/2], #A = 8 = 2*2^2."
+  - source: "Cassels-Tate isogeny kernel-cokernel cardinality squareness invariance"
+    lean: W25B.PoonenStollMumford.isogeny_style_pairing_quotient_squareness_invariance
+    module: Solution
+    status: proved
+    note: "Proves |ker phi| = |coker phi| implies |A| = |A'| and preserves square/twice-square classes."
+  - source: "Mumford sl_2^3 Lie algebra commutation relations on V_8"
+    lean: W25B.PoonenStollMumford.mumford_sl2_cubed_lie_relations_on_V8
+    module: Solution
+    status: proved
+    note: "Verifies [H_i, E_i] = 2 E_i, [H_i, F_i] = -2 F_i, [E_i, F_i] = H_i, and factor commutativity."
+  - source: "Triviality of sl_2^3 commutant End_{sl_2^3}(V_8) = Q (no CM, no QM)"
+    lean: W25B.PoonenStollMumford.mumford_endomorphism_triviality_no_cm_no_qm
+    module: Solution
+    status: proved
+    note: "Proves every 8x8 Q-matrix commuting with sl_2^3 is a scalar multiple of I_8."
+  - source: "Absence of exceptional (2,2)-Hodge classes on single Mumford fourfold X (70D)"
+    lean: W25B.PoonenStollMumford.mumford_single_fourfold_no_exceptional_hodge_class
+    module: Solution
+    status: proved
+    note: "Proves (Wedge^4 V_8)^{sl_2^3} is 1-dimensional, spanned uniquely by omega ^ omega."
+  - source: "Rank-6 divisor-cup subspace Sym^2 NS(X^2) on product fourfold X^2 (1,820D)"
+    lean: W25B.PoonenStollMumford.mumford_product_fourfold_sym2_ns_rank_six
+    module: Solution
+    status: proved
+    note: "Proves the 6 divisor-cup 4-forms are sl_2^3-invariant with Gram det 573,308,928 > 0."
+  - source: "Moonen-Zarhin (1999) two explicit non-Weil exceptional (2,2)-Hodge classes on X^2"
+    lean: W25B.PoonenStollMumford.mumford_product_fourfold_two_explicit_nonweil_exceptional_classes
+    module: Solution
+    status: proved
+    note: "Proves mumfordInvDim 2 = 8 and constructs orthogonal Casimir invariants eExc1, eExc2 outside Sym^2 NS(X^2)."
+  - source: "Sharpness and negative controls (sl_2^2 collapse, X orthogonality, broken Casimir sign)"
+    lean: W25B.PoonenStollMumford.k25_mutant_single_fourfold_or_broken_weight_rejected
+    module: Solution
+    status: proved
+    note: "Verifies dropping one sl_2 factor breaks simplicity and C_2 + C_1 fails NS orthogonality."
+acknowledgements: >-
+  Lean 4, Mathlib, Comparator, Bjorn Poonen, Michael Stoll, David Mumford, Ben Moonen,
+  and Yuri G. Zarhin.
